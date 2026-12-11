@@ -196,7 +196,8 @@ function* evalNot(literal, env) {
   if (!any) yield env;
 }
 
-function setAtPath(doc, path, value) {
+/** `doc` with `value` at `path`, the object at each step rebuilt without the key being set. */
+export function setAtPath(doc, path, value) {
   if (path.length === 0) return value;
   const [head, ...rest] = path;
   const pairs = isObject(doc) ? doc.entries().filter(([k]) => !equal(k, head)) : [];
@@ -206,7 +207,7 @@ function setAtPath(doc, path, value) {
 }
 
 function* evalWith(literal, env) {
-  const mods = literal.with.slice(0, 1);
+  const mods = literal.with;
   function* apply(index, ctx, e) {
     if (index === mods.length) {
       const inner = { ...literal, with: [] };

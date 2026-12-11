@@ -58,6 +58,9 @@ const CATALOGUE_TEXT = Object.freeze({
   "internal.member_2": { decl: "(any, any) => boolean", infix: "in" },
   "internal.member_3": { decl: "(any, any, any) => boolean", infix: "in" },
   "internal.template_string": "(array[any]) => string",
+  // L036-interpolation: the marker a template expression's `{term with ...}` part is wrapped in, so the modules
+  // stage resolves it as a call; it has no implementation and is intercepted by the Template evaluator.
+  "internal.template_with": "(any, array[any]) => any",
   intersection: "(set[set[any]]) => set[any]",
   "io.jwt.decode": "(string) => [object[any: any], object[any: any], string]",
   "io.jwt.verify_hs256": "(string, string) => boolean",
