@@ -50,10 +50,7 @@ function* evalCollection(term, env) {
   if (term.kind === 'ObjectTerm') {
     for (const [pairs, e] of evalEntries(term.entries, env, 0, [])) yield [objectOf(pairs), e];
   } else if (term.kind === 'SetTerm') {
-    for (const [vals, e] of evalItems(term.items, env, 0, [])) {
-      if (vals.some((v) => isArray(v) || isObject(v) || isSet(v))) continue;
-      yield [setOf(vals), e];
-    }
+    for (const [vals, e] of evalItems(term.items, env, 0, [])) yield [setOf(vals), e];
   } else {
     for (const [vals, e] of evalItems(term.items, env, 0, [])) yield [arrayOf(vals), e];
   }
